@@ -122,3 +122,14 @@ This document specifies handoff behavior. It does not implement:
 - Retries, observability or audit storage.
 
 A production orchestrator must implement and test these capabilities before claiming automated, enforced handoff behavior.
+
+
+## 9. Specialist response contract
+
+A specialist returns a response conforming to `schemas/intervention.schema.json`:
+- `schema_version` identifies the response contract.
+- `mode` records the applicable exploration, thinking or communicating mode.
+- `interventions` contains bounded findings and questions.
+- `handoff_recommendations` may suggest a next specialist, but does not dispatch it.
+
+The orchestrator validates the response, checks that the recommended receiver has not already been visited in the current chain, and decides whether dispatch is justified. A recommendation is not an author decision and not proof that a handoff happened.

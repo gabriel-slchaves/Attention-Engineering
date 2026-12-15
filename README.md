@@ -2,7 +2,7 @@
 
 A human-authored thinking and communication system for exploring ideas, developing reasoning and designing written communication—without handing composition to AI.
 
-The repository began as **Attention Engineering** and now contains a broader **Communication Engineering** protocol with eleven specialized domain skills and an explicit handoff model.
+The repository contains a general orchestrator, eleven specialized domain skills, use-case orientation protocols, a handoff model and an initial runtime execution specification.
 
 > **The AI helps the author investigate, reason, structure and evaluate. The human writes the artifact.**
 
@@ -31,6 +31,57 @@ The system supports:
 
 Topic exploration is an optional entry activity. Modes are recursive, not a mandatory pipeline.
 
+## Workflow
+
+The user can enter from a topic, an idea, a communication task, existing text or a document requirement. The orchestrator selects the relevant mode and specialists; it does not force every request through every domain.
+
+```mermaid
+flowchart TD
+    U["User request"] --> I["Intake and classify intent"]
+    I --> T{"Entry point"}
+    T --> X["Optional topic / idea exploration"]
+    T --> E["Thinking mode"]
+    T --> C["Communicating mode"]
+    T --> D["Existing text / artifact diagnosis"]
+    T --> R["Artifact requirement"]
+    X --> N["Topic, question or idea map"]
+    N --> Q{"Continue?"}
+    Q -->|Yes| E
+    Q -->|No| END["Return findings / pause"]
+    E --> M["Map concepts, assumptions, claims and evidence"]
+    C --> CC["Define reader, purpose, task and constraints"]
+    D --> S["Bind source snapshot and anchors"]
+    R --> CC
+    M --> O["Select lead specialist"]
+    CC --> O
+    S --> O
+    O --> H["Prepare bounded handoff"]
+    H --> W["Read-only specialist execution"]
+    W --> V["Validate schema, provenance and no-drafting policy"]
+    V -->|Invalid| B["Block response; preserve document"]
+    B --> O
+    V -->|Valid| P["Record provenance and decision status"]
+    P --> L{"Further domain needed?"}
+    L -->|Independent| PAR["Parallel read-only specialists"]
+    L -->|Dependent| SEQ["Sequential specialist handoff"]
+    L -->|No| SYN["Orchestrator synthesis"]
+    PAR --> SYN
+    SEQ --> SYN
+    SYN --> F["Return diagnostics, maps or architecture"]
+    F --> A{"Human decision"}
+    A -->|Explore / think further| E
+    A -->|Change communication mode| C
+    A -->|Human edits document| SNAP["New human-authored snapshot"]
+    A -->|Pause| END
+    SNAP --> TEST{"Verification needed?"}
+    TEST -->|Yes| VV["Coverage and validation plan"]
+    TEST -->|No| END
+    VV --> F
+```
+
+
+The detailed steps, stop conditions and failure behavior are documented in [Execution Workflow](docs/execution-workflow.md). The planned runtime components are in [Runtime Architecture](docs/runtime-architecture.md).
+
 ## Zero-ghostwriting
 
 The AI is a read-only analytical participant.
@@ -41,9 +92,11 @@ It must not draft, complete, rewrite, polish or replace the author's final prose
 
 The policy is specified at the skill, output-contract, tool-permission, interface and validation levels. The repository currently provides the declarative protocol and schemas; it does not yet implement the editor, runtime permissions or validator needed to enforce those restrictions technically.
 
-## Specialized skills
+See [Zero-Ghostwriting Enforcement](docs/zero-ghostwriting.md).
 
-The root [SKILL.md](SKILL.md) is the orchestrator. Eleven specialized skills live under the skills directory.
+## Orchestrator and specialized skills
+
+The root [SKILL.md](SKILL.md) is the orchestrator. It selects one lead specialist and invokes supporting specialists only when their work is materially needed.
 
 | Domain | Responsibility |
 |---|---|
@@ -59,17 +112,37 @@ The root [SKILL.md](SKILL.md) is the orchestrator. Eleven specialized skills liv
 | Ethics & Information Responsibility | Autonomy, privacy, accessibility and information risks |
 | Human-AI Collaboration & Authorship | Provenance, decision history and human agency |
 
-See [the specialized skills registry](skills/README.md) for activation conditions and individual skill files.
+See the [specialized skills registry](skills/README.md) for individual skills and activation conditions.
+
+## Use-case orientation protocols
+
+Every specialist has a companion use-case protocol explaining how to apply its method to concrete communication contexts and artifact types.
+
+The protocols include:
+- Attention Engineering: email, X posts and threads, Instagram/Facebook stories and feed, Reels, TikTok, YouTube Shorts and long-form video, newsletters, articles, interviews, presentations and technical content. The protocol adapts the author's idea and storytelling architecture to the chosen format; it does not write the content.
+- Cognitive Science: technical documentation, tutorials, contracts, reports, academic material, email and educational content.
+- Reader & Context: enterprise, customer, technical, legal, public, newsletter, sales and high-stakes communication.
+- Knowledge Engineering: research, technical specifications, business cases, contracts, reports, educational content and current-event analysis.
+- Argumentation: essays, proposals, architecture decisions, policies, reports, persuasive communication and requirements.
+- Information Architecture: contracts, specifications, architecture documents, reports, proposals, research, tutorials and learning materials.
+- Technical Communication & Genre: emails, social content, newsletters, documentation, specifications, contracts, reports, academic work and presentations.
+- Composition & Linguistics: language diagnostics for email, social content, articles, technical documents, requirements, contracts, research and reports.
+- Verification & Validation: acceptance and test protocols for email, social content, video, documentation, specifications, contracts, reports, research and training.
+- Ethics & Information: marketing, sales, enterprise, contracts, technical guidance, research, high-stakes and AI-assisted work.
+- Human-AI Authorship: provenance for exploration, research, engineering decisions, proposals, legal/policy work, revisions and multi-skill execution.
+
+[Open the use-case protocol index](protocols/use-cases/README.md).
 
 ## Handoff and orchestration
 
-The root skill selects one lead specialist and invokes supporting skills only when materially needed. Handoffs are bounded, traceable, source-version-aware and protected against loops.
+Handoffs are bounded, traceable, source-version-aware and protected against loops.
 
 - [Handoff protocol](docs/handoff-protocol.md)
 - [Handoff JSON Schema](schemas/handoff.schema.json)
+- [Intervention schema](schemas/intervention.schema.json)
 - [Interaction protocol](docs/interaction-protocol.md)
 
-Specialists return findings through the [intervention schema](schemas/intervention.schema.json). The orchestrator preserves disagreements, provenance and unresolved decisions.
+A specialist may recommend another domain, but only the root orchestrator dispatches it. Independent read-only analyses may run in parallel against the same source version; dependent analyses run sequentially.
 
 ## Provenance
 
@@ -79,39 +152,26 @@ An AI-originated idea remains AI-originated after a human accepts it. Acceptance
 
 See [provenance schema](schemas/provenance.schema.json).
 
-## Architecture documents
+## Architecture and machine-readable contracts
 
 - [System architecture](docs/architecture.md)
+- [Execution workflow](docs/execution-workflow.md)
+- [Runtime architecture](docs/runtime-architecture.md)
 - [Zero-ghostwriting enforcement](docs/zero-ghostwriting.md)
 - [Interaction protocol](docs/interaction-protocol.md)
 - [Handoff protocol](docs/handoff-protocol.md)
-
-## Machine-readable contracts
-
-- [Intervention schema](schemas/intervention.schema.json)
 - [Document state schema](schemas/document-state.schema.json)
-- [Intellectual provenance schema](schemas/provenance.schema.json)
+- [Provenance schema](schemas/provenance.schema.json)
 - [Handoff schema](schemas/handoff.schema.json)
-
-## Supported contexts
-
-The protocol can support analysis and human composition for emails, posts, newsletters, articles, reports, proposals, contracts, policies, requirements, technical specifications, documentation, research, education and institutional communication.
-
-The artifact type does not determine the architecture by itself. Reader task and communication context do.
+- [Intervention schema](schemas/intervention.schema.json)
 
 ## Current implementation status
 
-This repository currently contains:
-- The general Communication Engineering orchestrator skill.
-- Eleven specialized skill instruction files.
-- A domain registry and routing policy.
-- Handoff protocol and schema.
-- Intervention, document-state and provenance schemas.
-- Zero-ghostwriting specification.
+This repository specifies the expected behavior, specialist responsibilities, use-case guidance, handoff contracts and initial runtime architecture.
 
-It does **not** yet contain:
+It does **not** yet implement:
 - Runtime skill discovery or invocation.
-- A delegated execution engine or parallel scheduler.
+- Delegated execution or parallel scheduling.
 - Persistent handoff-chain state.
 - An editor or annotation interface.
 - Read/write permission enforcement.

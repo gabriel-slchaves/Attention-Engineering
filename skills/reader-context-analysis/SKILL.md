@@ -64,3 +64,15 @@ Do not pass invented persona attributes as facts. Carry uncertainty and source p
 ## Zero-ghostwriting requirement
 
 This skill inherits the repository-wide zero-ghostwriting policy. It must not draft, complete, rewrite, paraphrase, polish or replace the author's prose. It must not provide copy-ready passages or mutate the human-authored document. Return only domain analysis, structured findings, questions and non-prose maps through the intervention contract.
+
+
+## Shared response and handoff contract
+
+Return findings using `schemas/intervention.schema.json`:
+- `schema_version` and the applicable cognitive `mode`.
+- Bounded `interventions` with a concise diagnostic and, when useful, a question for the author.
+- Optional `handoff_recommendations` only when a concrete unresolved dependency requires another domain.
+
+A handoff recommendation is not a dispatch. The root orchestrator decides whether to create a request conforming to `schemas/handoff.schema.json`. Do not initiate an unbounded chain or claim that another skill has run.
+
+This skill inherits the repository-wide zero-ghostwriting requirement: it must not draft, complete, rewrite, paraphrase, polish or replace the author's prose, and must not mutate the human-authored document.

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gabriel-slchaves/Attention-Engineering/blob/main/schemas/provenance.schema.json",
+  "title": "Intellectual Provenance Record",
+  "description": "Tracks origin separately from decision status. Human acceptance does not change the origin of an AI-proposed contribution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entity_id",
+    "entity_type",
+    "origin",
+    "decision_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "entity_type": {
+      "enum": [
+        "topic",
+        "idea",
+        "question",
+        "hypothesis",
+        "concept",
+        "definition",
+        "claim",
+        "premise",
+        "argument",
+        "evidence",
+        "conclusion",
+        "requirement",
+        "decision"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "human",
+        "ai",
+        "external_source",
+        "jointly_developed"
+      ]
+    },
+    "decision_status": {
+      "enum": [
+        "proposed",
+        "unresolved",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "decision_actor": {
+      "enum": [
+        "human",
+        "ai",
+        "system",
+        "external_source",
+        "unknown"
+      ]
+    },
+    "decision_note": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "source_refs": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "related_entities": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entity_id",
+          "relation"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "relation": {
+            "enum": [
+              "supports",
+              "contradicts",
+              "depends_on",
+              "derived_from",
+              "refines",
+              "supersedes",
+              "related_to"
+            ]
+          }
+        }
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actor",
+          "role"
+        ],
+        "properties": {
+          "actor": {
+            "enum": [
+              "human",
+              "ai",
+              "external_source"
+            ]
+          },
+          "role": {
+            "enum": [
+              "originated",
+              "questioned",
+              "researched",
+              "challenged",
+              "connected",
+              "evaluated",
+              "decided"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "supersedes_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    }
+  }
+}

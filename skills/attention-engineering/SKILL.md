@@ -533,3 +533,10 @@ When integrated with the broader system:
 - Do not invoke every domain simply because a communication is being designed.
 
 The root `SKILL.md` remains responsible for routing, handoff coordination and synthesis.
+
+
+## Shared response contract
+
+Return findings using the schemas/intervention.schema.json contract, including the applicable cognitive mode, bounded interventions and optional handoff recommendations. Handoff recommendations are reviewed and dispatched only by the root orchestrator through schemas/handoff.schema.json.
+
+This skill inherits the repository-wide zero-ghostwriting policy. It does not draft, complete, rewrite or replace the author's final text.

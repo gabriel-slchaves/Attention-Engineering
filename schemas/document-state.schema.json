@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gabriel-slchaves/Attention-Engineering/blob/main/schemas/document-state.schema.json",
+  "title": "Communication Engineering Document State",
+  "description": "Separates cognitive mode, epistemic status, composition status, audience metadata and communication requirements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "mode",
+    "source_version",
+    "blocks",
+    "requirements"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "mode": {
+      "enum": [
+        "thinking",
+        "communicating"
+      ]
+    },
+    "source_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "active_block_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "target_reader": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reader_id"
+          ],
+          "properties": {
+            "reader_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "prior_knowledge": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "reader_tasks": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "enum": [
+                  "understand",
+                  "decide",
+                  "evaluate",
+                  "perform",
+                  "learn",
+                  "approve",
+                  "negotiate",
+                  "comply",
+                  "investigate"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "block_id",
+          "epistemic_status",
+          "composition_status"
+        ],
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "epistemic_status": {
+            "enum": [
+              "hypothesis",
+              "supported",
+              "contested",
+              "rejected",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "composition_status": {
+            "enum": [
+              "draft",
+              "under_review",
+              "accepted"
+            ]
+          },
+          "open_question_ids": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "requirement_ids": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_id",
+          "reader_task",
+          "status"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "reader_task": {
+            "enum": [
+              "understand",
+              "decide",
+              "evaluate",
+              "perform",
+              "learn",
+              "approve",
+              "negotiate",
+              "comply",
+              "investigate"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "status": {
+            "enum": [
+              "addressed",
+              "partially_addressed",
+              "missing",
+              "accepted_exception"
+            ]
+          },
+          "evidence_block_ids": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "validation_level": {
+            "enum": [
+              "not_checked",
+              "artifact_verified",
+              "reader_validated",
+              "context_validated"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

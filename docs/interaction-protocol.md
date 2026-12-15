@@ -254,3 +254,8 @@ A skill cannot hand off to itself or to a skill already in `visited_skills`. If 
 ### Runtime honesty
 
 If specialist skills are not actually invocable in the current environment, the orchestrator must not simulate a completed handoff. It may identify the recommended skill and prepare the handoff payload, while clearly marking dispatch as unavailable.
+
+
+### Specialist response shape
+
+Specialists return findings through `schemas/intervention.schema.json`. Its optional `handoff_recommendations` array contains bounded routing suggestions (`to_skill`, `reason`, `objective` and `requested_operations`). Recommendations are reviewed by the orchestrator; they are not dispatched automatically.

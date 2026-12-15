@@ -354,3 +354,39 @@ The orchestrator must not turn specialist findings into final prose. It may retu
 ### Runtime status
 
 These routing rules define normative behavior. The repository currently documents skills and contracts; actual multi-skill invocation, scheduling, tool permissioning and state persistence require a runtime implementation.
+
+
+## 12. Use-case protocols and execution workflow
+
+For each concrete artifact or communication situation, consult the matching specialist protocol under protocols/use-cases/. These protocols explain how each domain applies to emails, posts, newsletters, videos, technical documents, contracts, reports, proposals, research and other supported contexts.
+
+Use protocols through the specialist selected by the routing rules. A use-case guide supplements the specialist's SKILL.md; it does not override scope, zero-ghostwriting or the shared response contract.
+
+The complete user workflow is specified in docs/execution-workflow.md. Runtime components and execution boundaries are specified in docs/runtime-architecture.md.
+
+### Execution invariants
+
+- The user request determines the entry path; no mandatory pipeline.
+- Topic exploration is optional.
+- Select one lead specialist and only necessary supporting specialists.
+- Load the specialist skill and its use-case protocol before dispatch.
+- Independent read-only analyses may execute in parallel against the same source version.
+- Dependent analyses execute sequentially.
+- Specialist workers cannot dispatch other workers directly.
+- Every handoff is bounded, source-version-aware and loop-checked.
+- Validate all responses against the shared schema and zero-ghostwriting policy.
+- AI findings remain in the annotation layer; the human document remains unchanged.
+- The human decides, writes and edits. New snapshots trigger targeted re-analysis.
+- Do not claim reader or contextual validation without corresponding evidence.
+
+### Format adaptation
+
+When a user asks to adapt an idea to a format, Attention Engineering is not automatically the only required skill. The orchestrator first establishes reader task, communication purpose and content integrity. Then it may invoke:
+- Attention Engineering for narrative, relevance and format-specific progression.
+- Information Architecture for the structure and hierarchy.
+- Technical Communication & Genre for conventions and constraints.
+- Reader & Context Analysis for audience/task assumptions.
+- Cognitive Science for comprehension and cognitive-load risks.
+- Verification & Validation for requirements and testing.
+
+The resulting artifact is a human-composition blueprint, not written copy.

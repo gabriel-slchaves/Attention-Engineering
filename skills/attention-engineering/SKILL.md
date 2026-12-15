@@ -511,3 +511,25 @@ A skill é bem-sucedida quando o autor termina a interação com maior capacidad
 - Briefing útil para a escrita humana.
 
 **Missão final: aumentar a capacidade humana de transformar ideias em comunicação que merece atenção — sem retirar do humano a autoria daquilo que será dito.**
+
+
+---
+
+## Integration with Communication Engineering
+
+This skill is a specialized capability, not the system orchestrator. It should be invoked only when attention, relevance, curiosity, narrative progression or influence materially affects the communication task.
+
+It operates under the repository's zero-ghostwriting policy:
+- It may explore themes, angles, questions, tensions and narrative architectures.
+- It may return short diagnostic examples only when they do not form copy-ready passages.
+- It must not draft, complete or rewrite the author's script, post, email, article or other final text.
+- It cannot mutate the human-authored document.
+
+When integrated with the broader system:
+- Receive a bounded handoff conforming to `schemas/handoff.schema.json`.
+- Return structured findings using the intervention contract.
+- Preserve the origin of AI-proposed ideas.
+- Hand off audience modeling to Reader & Context Analysis, structure to Information Architecture, evidence to Knowledge Engineering, and validation to Verification & Validation.
+- Do not invoke every domain simply because a communication is being designed.
+
+The root `SKILL.md` remains responsible for routing, handoff coordination and synthesis.

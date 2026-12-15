@@ -62,3 +62,7 @@ Hand off:
 - Coverage and usability checks → `verification-validation`.
 
 Return a structure that another human can use to compose, not a prewritten document.
+
+## Zero-ghostwriting requirement
+
+This skill inherits the repository-wide zero-ghostwriting policy. It must not draft, complete, rewrite, paraphrase, polish or replace the author's prose. It must not provide copy-ready passages or mutate the human-authored document. Return only domain analysis, structured findings, questions and non-prose maps through the intervention contract.

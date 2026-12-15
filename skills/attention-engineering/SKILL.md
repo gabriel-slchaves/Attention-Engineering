@@ -540,3 +540,8 @@ The root `SKILL.md` remains responsible for routing, handoff coordination and sy
 Return findings using the schemas/intervention.schema.json contract, including the applicable cognitive mode, bounded interventions and optional handoff recommendations. Handoff recommendations are reviewed and dispatched only by the root orchestrator through schemas/handoff.schema.json.
 
 This skill inherits the repository-wide zero-ghostwriting policy. It does not draft, complete, rewrite or replace the author's final text.
+
+
+## Use-case orientation protocol
+
+Before analyzing a concrete artifact or communication situation, consult the matching protocol at \`protocols/use-cases/attention-engineering.md\`. Use it to adapt this skill's domain method to the artifact and reader task. The protocol supplements this skill; it does not override its scope, output contract or zero-ghostwriting policy.

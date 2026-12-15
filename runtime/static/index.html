@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communication Engineering — MVP</title>
+<style>
+:root{color-scheme:light dark;font-family:Inter,system-ui,sans-serif}body{margin:0;background:Canvas;color:CanvasText}
+header{padding:16px 22px;border-bottom:1px solid #8885;display:flex;gap:12px;align-items:center}
+h1{font-size:18px;margin:0}header small,.muted{opacity:.65;font-size:12px}
+main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:16px}
+section{border:1px solid #8885;border-radius:12px;padding:16px;min-width:0}
+label{display:block;font-weight:650;font-size:12px;margin:12px 0 6px}
+input,textarea,select,button{font:inherit}input,textarea,select{width:100%;box-sizing:border-box;border:1px solid #8888;border-radius:8px;padding:10px;background:transparent;color:inherit}
+#document{min-height:52vh;resize:vertical;line-height:1.55}#request{min-height:80px}
+button{border:1px solid #8888;border-radius:8px;padding:9px 13px;cursor:pointer}button.primary{background:#2563eb;color:white;border-color:#2563eb}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.notice{background:#8881;padding:10px;border-radius:8px;font-size:12px;margin:10px 0}
+.pill{display:inline-block;border:1px solid #8888;border-radius:999px;padding:2px 7px;font-size:11px;margin-right:6px}
+.item{border-top:1px solid #8885;padding:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}#document{min-height:38vh}}
+</style></head>
+<body>
+<header><h1>Communication Engineering</h1><small>Local MVP · zero-ghostwriting · human-authored canvas</small></header>
+<main>
+<section>
+<div class="row"><strong>Human document canvas</strong><span id="version" class="muted">Loading…</span></div>
+<div class="notice">Only Save human edit changes the document. AI diagnostics appear in the separate panel and cannot be inserted or used to replace text.</div>
+<label for="title">Document title</label><input id="title" value="Untitled">
+<label for="document">Your text</label><textarea id="document" placeholder="Write or paste your own text…"></textarea>
+<div class="row" style="margin-top:10px"><button id="save" class="primary">Save human edit</button><span id="saveStatus" class="muted"></span></div>
+<hr style="border:0;border-top:1px solid #8885;margin:18px 0">
+<strong>Request analysis</strong>
+<label for="mode">Cognitive mode</label>
+<select id="mode"><option value="thinking">Thinking / Epistemic</option><option value="communicating" selected>Communicating / Expository</option><option value="exploration">Exploration</option></select>
+<label for="artifact">Artifact type</label>
+<select id="artifact"><option value="general">General</option><option value="email">Email</option><option value="article">Article / essay</option><option value="technical-documentation">Technical documentation</option><option value="proposal">Proposal</option><option value="contract">Contract / policy</option><option value="newsletter">Newsletter</option><option value="short-video">Short video</option><option value="long-video">Long-form video</option></select>
+<label for="request">Analytical objective</label><textarea id="request" placeholder="Example: Analyze the intended reader and the knowledge the document assumes."></textarea>
+<div class="row" style="margin-top:10px"><button id="analyze" class="primary">Run specialist analysis</button><span id="analysisStatus" class="muted"></span></div>
+</section>
+<section>
+<div class="row"><strong>AI diagnostics</strong><span class="pill">read-only</span><span class="pill">separate layer</span></div>
+<p class="muted">Questions, gaps and specialist findings appear here. They do not enter the document.</p>
+<div id="results" class="muted">No analysis yet.</div>
+<details style="margin-top:16px"><summary>Execution trace</summary><pre id="trace">No run.</pre></details>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let currentVersion=null;
+async function api(path,data){
+ const r=await fetch(path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});
+ const p=await r.json();if(!r.ok)throw new Error(p.error||('HTTP '+r.status));return p;
+}
+function render(result){
+ const root=$('results');root.replaceChildren();
+ const summary=document.createElement('p');
+ summary.textContent='Lead: '+result.lead_skill+' · Mode: '+result.mode+' · Source: '+(result.source_version||'none');root.append(summary);
+ for(const item of result.interventions||[]){
+  const card=document.createElement('div');card.className='item';
+  const tag=document.createElement('span');tag.className='pill';tag.textContent=item.type;card.append(tag);
+  const d=document.createElement('p');d.textContent=item.diagnostic;card.append(d);
+  if(item.prompt_to_author){const q=document.createElement('p');q.textContent='Question: '+item.prompt_to_author;card.append(q);}
+  if(item.why_it_matters){const w=document.createElement('p');w.className='muted';w.textContent=item.why_it_matters;card.append(w);}
+  root.append(card);
+ }
+ if(!result.interventions||!result.interventions.length)root.textContent='No interventions returned.';
+ $('trace').textContent=JSON.stringify({dispatches:result.dispatches,skipped_handoffs:result.skipped_handoffs,
+  budget_exhausted:result.budget_exhausted,document_mutated:result.document_mutated},null,2);
+}
+$('save').addEventListener('click',async()=>{
+ try{$('saveStatus').textContent='Saving…';const p=await api('/api/save',{title:$('title').value,text:$('document').value});
+  currentVersion=p.document.version;$('version').textContent=currentVersion;$('saveStatus').textContent='Saved as a new human-authored snapshot.';
+ }catch(e){$('saveStatus').textContent=e.message;}
+});
+$('analyze').addEventListener('click',async()=>{
+ try{$('analysisStatus').textContent='Analyzing…';const p=await api('/api/analyze',{
+  request:$('request').value,mode:$('mode').value,artifact_type:$('artifact').value});
+  render(p.result);$('analysisStatus').textContent=p.result.dispatches.length+' specialist(s) completed; document unchanged.';
+  if(p.document_version_after!==currentVersion)$('analysisStatus').textContent='Document version changed; inspect local store.';
+ }catch(e){$('analysisStatus').textContent=e.message;}
+});
+api('/api/state').then(s=>{
+ currentVersion=s.document.version;$('version').textContent=currentVersion;$('title').value=s.document.document_id;$('document').value=s.document.text;
+ if(s.annotations.length)render(s.annotations[s.annotations.length-1].result);
+}).catch(e=>$('saveStatus').textContent=e.message);
+</script></body></html>

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gabriel-slchaves/Attention-Engineering/blob/main/schemas/intervention.schema.json",
+  "title": "Communication Engineering Intervention Response",
+  "description": "Bounded, non-drafting analytical response. Additional properties are prohibited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "interventions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "exploration",
+        "thinking",
+        "communicating"
+      ]
+    },
+    "interventions": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "scope",
+          "anchor",
+          "diagnostic",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "type": {
+            "enum": [
+              "topic_candidate",
+              "research_question",
+              "hypothesis_candidate",
+              "concept_relation",
+              "probe_assumption",
+              "surface_tension",
+              "request_definition",
+              "counterexample",
+              "missing_premise",
+              "unsupported_claim",
+              "evidence_gap",
+              "flag_ambiguity",
+              "missing_context",
+              "structural_order_check",
+              "audience_mismatch",
+              "requirement_gap",
+              "referential_gap",
+              "reader_task_mismatch",
+              "provenance_question",
+              "revision_pattern",
+              "scope_boundary",
+              "uncertainty_notice"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "topic",
+              "idea",
+              "hypothesis",
+              "concept",
+              "definition",
+              "claim",
+              "premise",
+              "argument",
+              "evidence",
+              "relation",
+              "block",
+              "paragraph",
+              "section",
+              "document",
+              "communication_requirement"
+            ]
+          },
+          "anchor": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "block_id",
+                  "start_offset",
+                  "end_offset",
+                  "source_version"
+                ],
+                "properties": {
+                  "block_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "start_offset": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_offset": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "source_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "quote": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                }
+              }
+            ]
+          },
+          "diagnostic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 320
+          },
+          "prompt_to_author": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "why_it_matters": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "related_entity_ids": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "origin",
+              "decision_status"
+            ],
+            "properties": {
+              "origin": {
+                "enum": [
+                  "human",
+                  "ai",
+                  "external_source",
+                  "jointly_developed"
+                ]
+              },
+              "decision_status": {
+                "enum": [
+                  "proposed",
+                  "unresolved",
+                  "accepted",
+                  "rejected",
+                  "superseded"
+                ]
+              },
+              "decision_actor": {
+                "enum": [
+                  "human",
+                  "ai",
+                  "system",
+                  "external_source",
+                  "unknown"
+                ]
+              },
+              "source_refs": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

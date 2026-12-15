@@ -59,3 +59,14 @@ Hand off:
 - Ethical, privacy or accessibility risk → `ethics-information-responsibility`.
 
 All genre requirements should carry an indication of whether they are legally binding, standards-based, institutional, conventional or merely suggested.
+
+## Shared response and handoff contract
+
+Return findings using `schemas/intervention.schema.json`:
+- `schema_version` and the applicable cognitive `mode`.
+- Bounded `interventions` with a concise diagnostic and, when useful, a question for the author.
+- Optional `handoff_recommendations` only when a concrete unresolved dependency requires another domain.
+
+A handoff recommendation is not a dispatch. The root orchestrator decides whether to create a request conforming to `schemas/handoff.schema.json`. Do not initiate an unbounded chain or claim that another skill has run.
+
+This skill inherits the repository-wide zero-ghostwriting requirement: it must not draft, complete, rewrite, paraphrase, polish or replace the author's prose, and must not mutate the human-authored document.

@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gabriel-slchaves/Attention-Engineering/blob/main/schemas/handoff.schema.json",
+  "title": "Communication Engineering Skill Handoff",
+  "description": "Bounded delegation request between specialized skills. Carries context and provenance without requesting prose generation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "from_skill",
+    "to_skill",
+    "reason",
+    "objective",
+    "context",
+    "requested_operations",
+    "inputs",
+    "carry_forward",
+    "visited_skills"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "handoff_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "from_skill": {
+      "enum": [
+        "communication-engineering",
+        "cognitive-science-reading-psychology",
+        "reader-context-analysis",
+        "knowledge-engineering-epistemology",
+        "argumentation-reasoning",
+        "information-architecture",
+        "attention-engineering",
+        "technical-communication-genre",
+        "composition-linguistics",
+        "verification-validation",
+        "ethics-information-responsibility",
+        "human-ai-collaboration-authorship"
+      ]
+    },
+    "to_skill": {
+      "enum": [
+        "cognitive-science-reading-psychology",
+        "reader-context-analysis",
+        "knowledge-engineering-epistemology",
+        "argumentation-reasoning",
+        "information-architecture",
+        "attention-engineering",
+        "technical-communication-genre",
+        "composition-linguistics",
+        "verification-validation",
+        "ethics-information-responsibility",
+        "human-ai-collaboration-authorship"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "scope_boundary",
+        "missing_evidence",
+        "reader_context",
+        "cognitive_comprehension",
+        "argument_analysis",
+        "information_structure",
+        "attention_relevance",
+        "genre_constraint",
+        "language_diagnostic",
+        "requirement_validation",
+        "ethical_risk",
+        "provenance_tracking",
+        "new_evidence",
+        "author_request"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "document_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "mode": {
+          "enum": [
+            "exploration",
+            "thinking",
+            "communicating"
+          ]
+        },
+        "artifact_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        }
+      }
+    },
+    "requested_operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "enum": [
+          "analyze",
+          "challenge",
+          "map",
+          "verify",
+          "identify_gaps",
+          "assess_risk",
+          "trace_provenance",
+          "propose_questions"
+        ]
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "block_ids": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "entity_ids": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "requirement_ids": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "intervention_ids": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "carry_forward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted_decisions",
+        "unresolved_questions",
+        "constraints",
+        "provenance_refs"
+      ],
+      "properties": {
+        "accepted_decisions": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "provenance_refs": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "visited_skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 12,
+      "items": {
+        "enum": [
+          "communication-engineering",
+          "cognitive-science-reading-psychology",
+          "reader-context-analysis",
+          "knowledge-engineering-epistemology",
+          "argumentation-reasoning",
+          "information-architecture",
+          "attention-engineering",
+          "technical-communication-genre",
+          "composition-linguistics",
+          "verification-validation",
+          "ethics-information-responsibility",
+          "human-ai-collaboration-authorship"
+        ]
+      }
+    },
+    "no_ghostwriting": {
+      "const": true
+    }
+  }
+}

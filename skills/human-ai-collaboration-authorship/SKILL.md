@@ -77,3 +77,8 @@ Return findings using `schemas/intervention.schema.json`:
 A handoff recommendation is not a dispatch. The root orchestrator decides whether to create a request conforming to `schemas/handoff.schema.json`. Do not initiate an unbounded chain or claim that another skill has run.
 
 This skill inherits the repository-wide zero-ghostwriting requirement: it must not draft, complete, rewrite, paraphrase, polish or replace the author's prose, and must not mutate the human-authored document.
+
+
+## Use-case orientation protocol
+
+Before analyzing a concrete artifact or communication situation, consult the matching protocol at protocols/use-cases/human-ai-collaboration-authorship.md. Use it to adapt this skill's domain method to the artifact and reader task. The protocol supplements this skill; it does not override its scope, output contract or zero-ghostwriting policy.

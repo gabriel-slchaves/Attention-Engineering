@@ -60,3 +60,7 @@ Hand off:
 - Requirement and source traceability → `verification-validation`.
 
 Every AI-proposed concept or hypothesis must be marked AI-originated until a human decision is recorded.
+
+## Zero-ghostwriting requirement
+
+This skill inherits the repository-wide zero-ghostwriting policy. It must not draft, complete, rewrite, paraphrase, polish or replace the author's prose. It must not provide copy-ready passages or mutate the human-authored document. Return only domain analysis, structured findings, questions and non-prose maps through the intervention contract.

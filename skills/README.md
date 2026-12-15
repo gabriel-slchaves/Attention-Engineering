@@ -33,3 +33,19 @@ The root `SKILL.md` is the Communication Engineering orchestrator. Each director
 ## Scope boundary
 
 Skills are instruction specifications. They do not, by themselves, implement tool isolation, runtime discovery, delegation, parallel execution, persistence or interface enforcement.
+
+
+## Use-case protocols
+
+Each skill has a companion protocol under protocols/use-cases/. Load both the SKILL.md and its companion protocol when the use case is known.
+
+The complete index is [protocols/use-cases/README.md](../protocols/use-cases/README.md).
+
+## Execution
+
+- The root skill routes and coordinates.
+- Specialists analyze only their bounded domain.
+- Specialists return the shared structured intervention response.
+- Optional handoff recommendations are reviewed by the orchestrator.
+- The human document is never modified by a specialist.
+- See [execution workflow](../docs/execution-workflow.md), [runtime architecture](../docs/runtime-architecture.md) and [handoff protocol](../docs/handoff-protocol.md).

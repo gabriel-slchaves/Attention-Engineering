@@ -16,7 +16,8 @@
     "requested_operations",
     "inputs",
     "carry_forward",
-    "visited_skills"
+    "visited_skills",
+    "no_ghostwriting"
   ],
   "properties": {
     "schema_version": {

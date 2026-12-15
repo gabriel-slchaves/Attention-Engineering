@@ -60,3 +60,7 @@ Hand off:
 - Requirement coverage and reader testing → `verification-validation`.
 
 Do not pass invented persona attributes as facts. Carry uncertainty and source provenance forward.
+
+## Zero-ghostwriting requirement
+
+This skill inherits the repository-wide zero-ghostwriting policy. It must not draft, complete, rewrite, paraphrase, polish or replace the author's prose. It must not provide copy-ready passages or mutate the human-authored document. Return only domain analysis, structured findings, questions and non-prose maps through the intervention contract.

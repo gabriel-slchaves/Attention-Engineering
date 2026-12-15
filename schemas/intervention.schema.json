@@ -204,6 +204,86 @@
           }
         }
       }
+    },
+    "handoff_recommendations": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Optional bounded recommendations for the orchestrator. These are not dispatched automatically.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "to_skill",
+          "reason",
+          "objective",
+          "requested_operations"
+        ],
+        "properties": {
+          "to_skill": {
+            "enum": [
+              "cognitive-science-reading-psychology",
+              "reader-context-analysis",
+              "knowledge-engineering-epistemology",
+              "argumentation-reasoning",
+              "information-architecture",
+              "attention-engineering",
+              "technical-communication-genre",
+              "composition-linguistics",
+              "verification-validation",
+              "ethics-information-responsibility",
+              "human-ai-collaboration-authorship"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "scope_boundary",
+              "missing_evidence",
+              "reader_context",
+              "cognitive_comprehension",
+              "argument_analysis",
+              "information_structure",
+              "attention_relevance",
+              "genre_constraint",
+              "language_diagnostic",
+              "requirement_validation",
+              "ethical_risk",
+              "provenance_tracking",
+              "new_evidence",
+              "author_request"
+            ]
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "requested_operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "enum": [
+                "analyze",
+                "challenge",
+                "map",
+                "verify",
+                "identify_gaps",
+                "assess_risk",
+                "trace_provenance",
+                "propose_questions"
+              ]
+            }
+          },
+          "related_intervention_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      }
     }
   }
 }

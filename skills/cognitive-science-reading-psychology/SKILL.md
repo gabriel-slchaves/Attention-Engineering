@@ -65,3 +65,7 @@ Hand off:
 - Validation with actual readers → `verification-validation`.
 
 Return only the findings relevant to the requesting skill.
+
+## Zero-ghostwriting requirement
+
+This skill inherits the repository-wide zero-ghostwriting policy. It must not draft, complete, rewrite, paraphrase, polish or replace the author's prose. It must not provide copy-ready passages or mutate the human-authored document. Return only domain analysis, structured findings, questions and non-prose maps through the intervention contract.

@@ -165,17 +165,34 @@ See [provenance schema](schemas/provenance.schema.json).
 - [Handoff schema](schemas/handoff.schema.json)
 - [Intervention schema](schemas/intervention.schema.json)
 
-## Current implementation status
+## Executable MVP — branch `runtime-mvp`
 
-This repository specifies the expected behavior, specialist responsibilities, use-case guidance, handoff contracts and initial runtime architecture.
+A first local runtime prototype is available in this branch:
 
-It does **not** yet implement:
-- Runtime skill discovery or invocation.
-- Delegated execution or parallel scheduling.
-- Persistent handoff-chain state.
-- An editor or annotation interface.
-- Read/write permission enforcement.
-- Runtime schema validation or non-drafting classifier.
-- Semantic-diff engine or reader-testing platform.
+- [Runtime guide](runtime/README.md)
+- [Python orchestrator and specialist workers](runtime/commeng.py)
+- [Local editor and diagnostics UI](runtime/static/index.html)
+- [Automated runtime tests](runtime/tests/test_runtime.py)
+- [GitHub Actions run](https://github.com/gabriel-slchaves/Attention-Engineering/actions)
 
-The distinction between specified behavior and implemented enforcement is intentional. Do not describe the system as technically enforcing zero-ghostwriting or automated handoffs until those runtime capabilities exist and have been tested.
+Run from the repository root:
+
+```bash
+python -m pip install -r runtime/requirements.txt
+python runtime/run.py
+```
+
+Open http://127.0.0.1:8765. Demo mode is deterministic and requires no API key. It exercises an actual in-process handoff from Reader & Context Analysis to Cognitive Science & Reading Psychology. A configurable OpenAI-compatible provider is included for model-backed analysis.
+
+**Test status:** 8 automated tests passed in GitHub Actions for this branch. They cover skill discovery, two-worker handoff, loop prevention, schema validation, worker isolation, document immutability and separation of the editor from annotations.
+
+### MVP limitations
+
+- The router is deterministic and keyword-assisted, not an LLM planner.
+- Demo responses are fixtures, not model-generated analysis.
+- Handoffs are sequential; parallel scheduling is not implemented.
+- The editor is a local prototype, not a hardened multi-user application.
+- The output guard is heuristic. The primary control is that specialist workers have no document-write capability and there is no AI-to-canvas action.
+- Persistent rich decision capture, semantic diff and reader-testing tools remain future work.
+
+The MVP is in a draft pull request and has not been merged into `main`. It proves a limited executable vertical slice, not production-grade zero-ghostwriting or security certification.
